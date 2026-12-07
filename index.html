@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Happy Letters Day ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink:#eabbd2;
+  --deep:#b77e9e;
+  --ink:#795d70;
+  --paper:#fffaf7;
+  --bg:#fff0f5;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:'DM Sans',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 15%,#ffe0ed 0,transparent 30%),
+    radial-gradient(circle at 90% 80%,#e9dcff 0,transparent 35%),
+    linear-gradient(135deg,#fff4f7,#f8efff,#fff5ef);
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+  border:none;
+}
+
+.container {
+  width:min(650px,100%);
+  margin:auto;
+  padding:32px 19px 55px;
+  position:relative;
+  z-index:2;
+  text-align:center;
+}
+
+.tag {
+  font-size:10px;
+  letter-spacing:4px;
+  color:var(--deep);
+  margin-top:35px;
+}
+
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,9vw,52px);
+  font-weight:500;
+  color:#946b85;
+  margin-top:15px;
+}
+
+.subtitle {
+  margin-top:12px;
+  line-height:1.9;
+  color:#a37f96;
+  font-size:14px;
+}
+
+.header-stickers {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  font-size:25px;
+  margin-top:23px;
+}
+
+.header-stickers span {
+  animation:bounce 2.5s ease-in-out infinite;
+}
+
+.header-stickers span:nth-child(2) {
+  animation-delay:.3s;
+}
+
+.header-stickers span:nth-child(3) {
+  animation-delay:.6s;
+}
+
+@keyframes bounce {
+  50% {transform:translateY(-9px) rotate(8deg)}
+}
+
+/* 3D ENVELOPE */
+
+.envelope-section {
+  margin:65px auto 35px;
+  perspective:1000px;
+}
+
+.envelope {
+  width:250px;
+  height:165px;
+  position:relative;
+  margin:auto;
+  cursor:pointer;
+  transform-style:preserve-3d;
+  background:#e8aec9;
+  border-radius:5px;
+  box-shadow:0 18px 35px #b982a344;
+}
+
+.envelope-back {
+  position:absolute;
+  inset:0;
+  background:#e9b7cf;
+  border-radius:5px;
+}
+
+.envelope-paper {
+  position:absolute;
+  background:#fffaf7;
+  width:210px;
+  height:140px;
+  left:20px;
+  top:8px;
+  border-radius:5px;
+  z-index:2;
+  transition:transform 1s ease;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#c28ca9;
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+}
+
+.envelope-front {
+  position:absolute;
+  inset:0;
+  z-index:4;
+  background:#e8aec9;
+  clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);
+}
+
+.envelope-flap {
+  position:absolute;
+  inset:0;
+  background:#f5cddd;
+  clip-path:polygon(0 0,100% 0,50% 58%);
+  transform-origin:top;
+  transform:rotateX(0deg);
+  transition:transform .9s ease;
+  z-index:5;
+}
+
+.envelope-seal {
+  position:absolute;
+  width:43px;
+  height:43px;
+  background:#bd7f9f;
+  color:white;
+  border-radius:50%;
+  left:50%;
+  top:67px;
+  transform:translateX(-50%);
+  display:grid;
+  place-items:center;
+  z-index:6;
+  font-size:23px;
+  box-shadow:0 4px 12px #89536c44;
+  transition:opacity .4s;
+}
+
+.envelope.open .envelope-flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.envelope.open .envelope-paper {
+  transform:translateY(-105px);
+}
+
+.envelope.open .envelope-seal {
+  opacity:0;
+}
+
+.tap-text {
+  font-size:11px;
+  letter-spacing:2px;
+  color:#ad819c;
+  margin-top:25px;
+}
+
+/* BOOK */
+
+.book {
+  display:none;
+  margin-top:45px;
+}
+
+.book.show {
+  display:block;
+  animation:appear .8s ease;
+}
+
+.page {
+  background:var(--paper);
+  border:1px solid #f1dce7;
+  border-radius:20px;
+  padding:31px 24px;
+  min-height:340px;
+  box-shadow:0 15px 40px #a875921b;
+  position:relative;
+  overflow:hidden;
+}
+
+.page:before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:20px;
+  right:20px;
+  height:3px;
+  border-radius:5px;
+  background:linear-gradient(90deg,#f4c9dd,#d9c2ed,#f4c9dd);
+}
+
+.page-content {
+  animation:pageIn .55s ease;
+}
+
+@keyframes pageIn {
+  from {opacity:0;transform:translateX(18px) rotateY(-5deg)}
+  to {opacity:1;transform:translateX(0) rotateY(0)}
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(20px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.page-number {
+  color:#bd8eaa;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.page-title {
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  font-weight:500;
+  color:#956b85;
+  margin:18px 0 23px;
+}
+
+.page-message {
+  text-align:left;
+  white-space:pre-line;
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  line-height:1.95;
+  color:#765d70;
+}
+
+.signature {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:#b77e9e;
+  text-align:right;
+  margin-top:26px;
+  font-size:16px;
+}
+
+.page-sticker {
+  font-size:27px;
+  margin-top:22px;
+  display:block;
+}
+
+/* NAVIGATION */
+
+.progress {
+  margin-top:22px;
+  height:5px;
+  background:#f1e1e9;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  width:10%;
+  height:100%;
+  background:linear-gradient(90deg,#d9a3bd,#c6a5db);
+  transition:width .4s;
+}
+
+.page-controls {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:20px;
+}
+
+.nav-button {
+  background:#f2dce8;
+  color:#855f77;
+  border-radius:30px;
+  padding:12px 19px;
+  font-size:13px;
+  transition:transform .2s;
+}
+
+.nav-button:active {
+  transform:scale(.94);
+}
+
+.nav-button:disabled {
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+/* STICKER DECORATIONS */
+
+.sticker {
+  position:fixed;
+  font-size:25px;
+  z-index:1;
+  opacity:.85;
+  animation:floatSticker 4s ease-in-out infinite;
+  cursor:pointer;
+  user-select:none;
+}
+
+@keyframes floatSticker {
+  0%,100% {transform:translateY(0) rotate(-5deg)}
+  50% {transform:translateY(-13px) rotate(7deg)}
+}
+
+.sticker.one {top:18%;left:5%}
+.sticker.two {top:36%;right:5%;animation-delay:.5s}
+.sticker.three {top:70%;left:4%;animation-delay:1s}
+.sticker.four {top:82%;right:6%;animation-delay:1.5s}
+
+/* STICKER MESSAGE */
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:#fffaf7;
+  color:#936c84;
+  border:1px solid #efd5e3;
+  padding:13px 20px;
+  border-radius:30px;
+  box-shadow:0 8px 25px #ad789b22;
+  z-index:20;
+  font-size:13px;
+  transition:transform .4s;
+  width:max-content;
+  max-width:90%;
+}
+
+.toast.show {
+  transform:translateX(-50%) translateY(0);
+}
+
+/* GIFT */
+
+.gift-area {
+  padding:25px 0 10px;
+}
+
+.gift {
+  width:125px;
+  height:105px;
+  position:relative;
+  margin:35px auto 20px;
+  cursor:pointer;
+}
+
+.gift-box {
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:125px;
+  height:78px;
+  background:#e9b5cf;
+  border-radius:5px;
+}
+
+.gift-box:before {
+  content:"";
+  position:absolute;
+  width:18px;
+  height:100%;
+  background:#bd85a5;
+  left:53px;
+}
+
+.gift-lid {
+  position:absolute;
+  top:15px;
+  left:-7px;
+  width:139px;
+  height:24px;
+  background:#f1c9dc;
+  border-radius:5px;
+  transform-origin:left bottom;
+  transition:transform .7s;
+  z-index:3;
+}
+
+.gift-bow {
+  position:absolute;
+  top:-8px;
+  left:45px;
+  font-size:38px;
+  z-index:4;
+  transition:transform .7s;
+}
+
+.gift.open .gift-lid {
+  transform:translateY(-50px) rotate(-20deg);
+}
+
+.gift.open .gift-bow {
+  transform:translateY(-48px) rotate(25deg);
+}
+
+.gift-message {
+  display:none;
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  line-height:1.8;
+  color:#946b85;
+  margin-top:20px;
+  animation:appear .6s;
+}
+
+.gift-message.show {
+  display:block;
+}
+
+.gift-button {
+  background:#edc9dc;
+  color:#805b73;
+  padding:12px 22px;
+  border-radius:25px;
+  margin-top:10px;
+}
+
+/* FINAL PAGE */
+
+.final-page {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  line-height:1.9;
+  color:#956b85;
+  text-align:center;
+}
+
+.final-heart {
+  font-size:42px;
+  margin:20px 0;
+  animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% {transform:scale(1.18)}
+}
+
+.footer {
+  margin-top:55px;
+  color:#b28da6;
+  font-size:11px;
+  line-height:2;
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(500deg);
+    opacity:0;
+  }
+}
+
+.petal {
+  position:fixed;
+  top:-30px;
+  pointer-events:none;
+  z-index:10;
+  animation:fall linear forwards;
+}
+
+/* MOBILE */
+
+@media(max-width:430px) {
+  .container {padding-left:16px;padding-right:16px}
+  .page {padding:28px 19px;min-height:350px}
+  .page-title {font-size:26px}
+  .page-message {font-size:16px}
+  .envelope {width:225px;height:150px}
+  .sticker {font-size:20px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DECORATIVE STICKERS -->
+<div class="sticker one" onclick="showToast('Sending you a tiny hug of happiness ♡')">🎀</div>
+<div class="sticker two" onclick="showToast('A little flower just for you 🌷')">🌷</div>
+<div class="sticker three" onclick="showToast('You deserve all the happiness ✨')">🧸</div>
+<div class="sticker four" onclick="showToast('A pocketful of love ♡')">💌</div>
+
+<div class="container">
+
+  <div class="tag">A LITTLE SURPRISE FOR YOU</div>
+
+  <h1>Happy Letters Day ♡</h1>
+
+  <p class="subtitle">
+    A small gift for you,<br>
+    from your Betuuu 🎀
+  </p>
+
+  <div class="header-stickers">
+    <span>🌷</span>
+    <span>🧸</span>
+    <span>🎀</span>
+  </div>
+
+  <!-- ENVELOPE -->
+  <div class="envelope-section">
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-back"></div>
+      <div class="envelope-paper">For Didi ♡</div>
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">♡</div>
+    </div>
+
+    <div class="tap-text" id="tapText">
+      TAP THE ENVELOPE TO OPEN
+    </div>
+  </div>
+
+  <!-- LETTERBOOK -->
+  <div class="book" id="book">
+
+    <div class="page">
+      <div class="page-content" id="pageContent">
+
+        <div class="page-number" id="pageNumber"></div>
+        <h2 class="page-title" id="pageTitle"></h2>
+        <p class="page-message" id="pageMessage"></p>
+        <div class="signature" id="pageSignature"></div>
+        <span class="page-sticker" id="pageSticker">🌷</span>
+
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="page-controls">
+      <button class="nav-button" id="previousButton" onclick="changePage(-1)">
+        ← Previous
+      </button>
+
+      <button class="nav-button" id="nextButton" onclick="changePage(1)">
+        Next →
+      </button>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Made with love, from your Betuuu ♡<br>
+    A little website, just for Didi 🎀
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ALL 10 PAGES */
+
+const pages = [
+
+{
+title:"A little hello",
+message:`Didi, I wanted to do something a little different today.
+
+Very very sorry for late,i made you this tiny corner of the internet.
+
+It's just my love for you in this little letters, but every one comes with a big amount of affection.
+
+I hope opening it makes you smile, even for a minute.`,
+signature:"— Your Betuuu",
+sticker:"💌"
+},
+
+{
+title:"The funny thing about distance",
+message:`It's funny how someone can live far away and still find a place in your everyday thoughts.
+
+We might not share the same streets or get to meet whenever we feel like it, but a message from you can still make an ordinary day feel a bit brighter.
+
+I think that's a lovely kind of closeness.`,
+signature:"— Your Betuuu",
+sticker:"🌍"
+},
+
+{
+title:"Your little appreciation note",
+message:`I probably don't say it often enough, but I appreciate you.
+
+Not because you have to do anything special, and not because every conversation has to be perfect.
+
+Just because you're you, and I'm glad our paths crossed.
+
+That's the whole reason. Simple, but true.`,
+signature:"— Your Betuuu",
+sticker:"🌷"
+},
+
+{
+title:"A wish for your days",
+message:`I hope life is gentle with you.
+
+I hope you get more reasons to laugh than reasons to worry, more peaceful evenings, and little surprises that make you happy.
+
+And when a day doesn't go the way you wanted, I hope you remember that one difficult day never gets to decide how the whole story goes.`,
+signature:"— Your Betuuu",
+sticker:"☁️"
+},
+
+{
+title:"A confession from your annoying Betuuu",
+message:`Okay, a tiny confession:
+
+I know I can be random, dramatic, and occasionally very annoying.
+
+I may send a message just to say absolutely nothing important.
+
+But somewhere between all the silly conversations and little moments, you became someone I genuinely care about.
+
+Unfortunately for you, the random messages may continue.`,
+signature:"— Your Betuuu",
+sticker:"🧸"
+},
+
+{
+title:"A promise, not a grand one",
+message:`I can't promise that I'll always have the perfect words or that I'll never disappear into my own busy little world for a while.
+
+But I can promise that I'll keep wishing good things for you.
+
+I'll be happy for your wins, hope things get easier when they're hard, and never need a special occasion to remind you that you matter.`,
+signature:"— Your Betuuu",
+sticker:"🎀"
+},
+
+{
+title:"Keep this one",
+message:`If you remember just one thing from these letters, let it be this:
+
+You are appreciated more than a quick message can explain.
+
+Thank you for being part of my world, Didi.
+
+I hope this little surprise stays with you like a pressed flower tucked inside a book.
+
+Happy World Letter Writing Day.`,
+signature:"With lots of love, your Betuuu ♡",
+sticker:"💗"
+},
+
+{
+title:"Little things",
+message:`A few little things I hope you never forget:
+
+You deserve kindness, even on ordinary days.
+
+Your happiness matters.
+
+You don't need to have everything figured out.
+
+You deserve moments that feel peaceful, people who appreciate you, and reasons to smile for no particular reason.
+
+And yes, you deserve a little extra cake too. 🎂`,
+signature:"A tiny reminder from Betuuu",
+sticker:"🍓"
+},
+
+{
+title:"A little gift",
+type:"gift",
+sticker:"🎁"
+},
+
+{
+title:"Until next time",
+message:`And here we are, at the last little page.
+
+I hope these letters made you smile, even just a little.
+
+This website may be made of code, colours and tiny animations, but the thought behind it is simple:
+
+I'm glad you're here.
+
+Take care of yourself, keep smiling, and remember that someone is wishing you beautiful things.
+
+Until the next little letter...`,
+signature:"Your Betuuu, always cheering for you ♡",
+sticker:"🌸",
+final:true
+}
+
+];
+
+let currentPage=0;
+let envelopeOpened=false;
+
+/* OPEN ENVELOPE */
+
+function openEnvelope(){
+
+  if(envelopeOpened)return;
+
+  envelopeOpened=true;
+
+  document.getElementById("envelope").classList.add("open");
+
+  document.getElementById("tapText").textContent=
+    "YOUR LITTLE LETTERBOOK IS OPENING ♡";
+
+  setTimeout(()=>{
+
+    document.getElementById("book").classList.add("show");
+
+    renderPage();
+
+    document.getElementById("book").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+  },1050);
+
+}
+
+/* DISPLAY PAGE */
+
+function renderPage(){
+
+  const page=pages[currentPage];
+
+  const content=document.getElementById("pageContent");
+
+  content.style.animation="none";
+  void content.offsetWidth;
+  content.style.animation="pageIn .55s ease";
+
+  document.getElementById("pageNumber").textContent=
+    `PAGE ${String(currentPage+1).padStart(2,"0")} OF ${pages.length}`;
+
+  document.getElementById("pageTitle").textContent=page.title;
+
+  document.getElementById("pageSignature").textContent=
+    page.signature || "";
+
+  document.getElementById("pageSticker").textContent=
+    page.sticker || "♡";
+
+  const message=document.getElementById("pageMessage");
+
+  message.style.display=page.type==="gift"?"none":"block";
+  message.textContent=page.message || "";
+
+  document.getElementById("progressFill").style.width=
+    ((currentPage+1)/pages.length*100)+"%";
+
+  document.getElementById("previousButton").disabled=
+    currentPage===0;
+
+  document.getElementById("nextButton").textContent=
+    currentPage===pages.length-1?"Read again ↻":"Next →";
+
+  const oldGift=document.getElementById("giftArea");
+
+  if(oldGift)oldGift.remove();
+
+  if(page.type==="gift"){
+    createGift();
+  }
+
+  if(page.final){
+    createPetals();
+  }
+
+}
+
+/* NAVIGATION */
+
+function changePage(direction){
+
+  if(direction===1 && currentPage===pages.length-1){
+    currentPage=0;
+  }else{
+    currentPage=Math.max(
+      0,
+      Math.min(pages.length-1,currentPage+direction)
+    );
+  }
+
+  renderPage();
+
+  document.getElementById("book").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+}
+
+/* GIFT PAGE */
+
+function createGift(){
+
+  const area=document.createElement("div");
+  area.id="giftArea";
+  area.className="gift-area";
+
+  area.innerHTML=`
+    <div class="gift" id="gift" onclick="openGift()">
+      <div class="gift-box"></div>
+      <div class="gift-lid"></div>
+      <div class="gift-bow">🎀</div>
+    </div>
+
+    <button class="gift-button" onclick="openGift()">
+      Open your little gift 🎁
+    </button>
+
+    <div class="gift-message" id="giftMessage">
+      Surpriseee! ♡<br><br>
+      Your gift is a little reminder that you deserve
+      happiness, kindness and beautiful days.<br><br>
+      Never forget how appreciated you are! 🌷<br><br>
+      — Your Betuuu
+    </div>
+  `;
+
+  document.getElementById("pageContent").appendChild(area);
+
+}
+
+function openGift(){
+
+  const gift=document.getElementById("gift");
+  const message=document.getElementById("giftMessage");
+
+  if(!gift || !message)return;
+
+  gift.classList.add("open");
+  message.classList.add("show");
+
+  sparkleBurst();
+
+}
+
+/* PETALS */
+
+function createPetals(){
+
+  const petals=["🌸","🌷","✿","♡","✨"];
+
+  for(let i=0;i<22;i++){
+
+    const petal=document.createElement("div");
+
+    petal.className="petal";
+    petal.textContent=petals[
+      Math.floor(Math.random()*petals.length)
+    ];
+
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.fontSize=(12+Math.random()*17)+"px";
+    petal.style.animationDuration=(4+Math.random()*5)+"s";
+    petal.style.animationDelay=(Math.random()*2)+"s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(()=>petal.remove(),11000);
+
+  }
+
+}
+
+/* SPARKLES */
+
+function sparkleBurst(){
+
+  const symbols=["✦","♡","✨","🌸","💗"];
+
+  for(let i=0;i<18;i++){
+
+    const item=document.createElement("div");
+
+    item.className="petal";
+    item.textContent=symbols[
+      Math.floor(Math.random()*symbols.length)
+    ];
+
+    item.style.left=Math.random()*100+"vw";
+    item.style.top=(20+Math.random()*70)+"vh";
+    item.style.animationDuration="3s";
+
+    document.body.appendChild(item);
+
+    setTimeout(()=>item.remove(),3500);
+
+  }
+
+}
+
+/* STICKER MESSAGES */
+
+let toastTimer;
+
+function showToast(message){
+
+  const toast=document.getElementById("toast");
+
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer=setTimeout(()=>{
+    toast.classList.remove("show");
+  },2500);
+
+}
+
+/* FLOATING DECORATIONS */
+
+const floatingSymbols=[
+  "♡","✿","✦","🌸","✨","♥","🎀"
+];
+
+function createFloating(){
+
+  const item=document.createElement("div");
+
+  item.className="petal";
+
+  item.textContent=floatingSymbols[
+    Math.floor(Math.random()*floatingSymbols.length)
+  ];
+
+  item.style.left=Math.random()*100+"vw";
+  item.style.opacity=".65";
+  item.style.fontSize=(12+Math.random()*15)+"px";
+  item.style.animationDuration=(6+Math.random()*5)+"s";
+
+  document.body.appendChild(item);
+
+  setTimeout(()=>item.remove(),12000);
+
+}
+
+setInterval(createFloating,1100);
+
+/* KEYBOARD SUPPORT */
+
+document.addEventListener("keydown",function(event){
+
+  if(!envelopeOpened && (event.key==="Enter" || event.key===" ")){
+    openEnvelope();
+    return;
+  }
+
+  if(!envelopeOpened)return;
+
+  if(event.key==="ArrowRight")changePage(1);
+  if(event.key==="ArrowLeft")changePage(-1);
+
+});
+
+</script>
+
+</body>
+</html>
+
